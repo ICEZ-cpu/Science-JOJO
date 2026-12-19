@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IMPROVE CLASS — Grade 3 Sorting Animals, Life Cycles & Graphs</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+body{font-family:'Inter',sans-serif;background:radial-gradient(circle at top left,#fef9c3 0%,#e0f2fe 45%,#fce7f3 100%);min-height:100vh}
+h1,h2,h3,.fd{font-family:'Fredoka','Inter',sans-serif}
+.card{border:3px solid #1e293b;box-shadow:5px 5px 0 #1e293b;border-radius:1.25rem}
+.btn{border:2.5px solid #1e293b;box-shadow:3px 3px 0 #1e293b;transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1e293b}
+.bubble{border:2.5px solid #1e293b;border-radius:1rem;background:#fff}
+.tab-on{background:#facc15!important;transform:translateY(-2px)}
+.photo{position:relative;width:100%;border-radius:.85rem;overflow:hidden;border:2px solid #0f172a;background:#e2e8f0}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.stage{height:330px}@media(min-width:768px){.stage{height:400px}}
+.tag{position:absolute;left:8px;bottom:8px;background:#fff;border:2px solid #0f172a;border-radius:.75rem;padding:2px 10px;font-weight:700;font-size:.8rem}
+.bones{position:absolute;left:0;right:0;top:10px;text-align:center;font-size:1.6rem;letter-spacing:.2rem;text-shadow:0 0 6px #f43f5e}
+</style>
+</head>
+<body class="text-slate-900 antialiased">
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-4 border-slate-900">
+ <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+  <div><span class="fd text-2xl font-bold">IMPROVE CLASS</span> <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-sky-200 border border-slate-900">GRADE 3</span>
+   <p class="text-xs text-slate-600">Interactive Science &amp; Graphs Module • Real Photos</p></div>
+  <button id="sfx" type="button" class="btn px-3 py-1.5 rounded-xl bg-purple-100 font-semibold text-sm">🔊 SFX: ON</button>
+ </div>
+ <nav class="max-w-7xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+  <button data-tab="ch7" class="tab btn tab-on px-4 py-2 rounded-xl bg-white fd font-semibold text-sm whitespace-nowrap">🦁 Ch. 7: Sorting Animals</button>
+  <button data-tab="ch8" class="tab btn px-4 py-2 rounded-xl bg-white fd font-semibold text-sm whitespace-nowrap">🦋 Ch. 8: Life Cycles</button>
+  <button data-tab="graphs" class="tab btn px-4 py-2 rounded-xl bg-white fd font-semibold text-sm whitespace-nowrap">📊 Graphs</button>
+  <button data-tab="quiz" class="tab btn px-4 py-2 rounded-xl bg-white fd font-semibold text-sm whitespace-nowrap">🎯 Picture Quiz</button>
+ </nav>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-6 space-y-8">
+<!-- CH7 -->
+<section id="tab-ch7" class="panel space-y-6">
+ <div class="card bg-white p-5 space-y-3">
+  <span class="inline-block px-3 py-1 rounded-full bg-amber-200 border-2 border-slate-900 text-xs font-bold">CHAPTER 7 • PAGES 90–109</span>
+  <h1 class="text-2xl sm:text-4xl font-bold">Sorting Animals Like a Zoo Detective! 🕵️</h1>
+  <p class="text-sm sm:text-base text-slate-700">Scientists sort animals into <strong>6 main groups</strong> using distinguishing features. Mystery poster: <em>dry scales, lives on land, loves basking in the Sun</em> → a <strong>Reptile</strong>!</p>
+  <div class="bubble p-3 bg-sky-50 text-sm">💬 <strong>Clue:</strong> “Wolf doesn’t belong with the chicken and eagle! Wolves have fur and no beak!”</div>
+ </div>
+
+ <div class="card bg-white p-5 space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+   <div><h2 class="text-xl sm:text-2xl font-bold">Animal Group Explorer (Real Photos)</h2><p class="text-xs sm:text-sm text-slate-600">Pick a group and toggle the backbone X-ray!</p></div>
+   <button id="boneBtn" type="button" class="btn px-3 py-2 rounded-xl bg-rose-200 font-semibold text-sm">🦴 Backbone: ON</button>
+  </div>
+  <div id="groupBtns" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+   <div id="ch7Stage" class="lg:col-span-7"></div>
+   <div id="groupInfo" class="lg:col-span-5 bg-amber-50 border-2 border-slate-900 rounded-2xl p-4 space-y-3"></div>
+  </div>
+ </div>
+
+ <div class="card bg-white p-5 space-y-3">
+  <div class="flex flex-wrap justify-between gap-2"><h2 class="text-xl sm:text-2xl font-bold">Master Sorting Table</h2>
+   <span class="text-xs px-3 py-1 rounded-full bg-indigo-100 border border-slate-900 font-semibold">Insects have NO backbone!</span></div>
+  <div class="overflow-x-auto"><table class="w-full text-left text-xs sm:text-sm">
+   <thead><tr class="bg-slate-900 text-white"><th class="p-3">Group</th><th class="p-3">Habitat</th><th class="p-3">Breathing</th><th class="p-3">Covering</th><th class="p-3">Blood</th><th class="p-3">Reproduction</th></tr></thead>
+   <tbody id="tbl" class="divide-y-2 divide-slate-200"></tbody></table></div>
+ </div>
+
+
+ <div class="card bg-white p-5 space-y-4">
+  <div class="flex flex-wrap justify-between gap-2"><h2 class="text-xl sm:text-2xl font-bold">📸 Real Examples of Each Group</h2>
+   <span class="text-xs px-3 py-1 rounded-full bg-emerald-100 border border-slate-900 font-semibold">Mammals, Birds, Fish, Reptiles, Amphibians &amp; Insects</span></div>
+  <div id="examples" class="space-y-5"></div>
+ </div>
+ <div class="card bg-amber-50 p-5 space-y-3">
+  <h2 class="text-xl sm:text-2xl font-bold">🐘 Mammals Spotlight</h2>
+  <p class="text-sm">All mammals have <strong>hair or fur</strong>, a <strong>backbone</strong>, are <strong>warm-blooded</strong>, and feed babies <strong>milk</strong>.</p>
+  <div id="mammals" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+ </div>
+</section>
+
+<!-- CH8 -->
+<section id="tab-ch8" class="panel hidden space-y-6">
+ <div class="card bg-white p-5 space-y-3">
+  <span class="inline-block px-3 py-1 rounded-full bg-pink-200 border-2 border-slate-900 text-xs font-bold">CHAPTER 8 • PAGES 110–121</span>
+  <h1 class="text-2xl sm:text-4xl font-bold">Life Cycles &amp; Animal Ages! 🐛➡️🦋</h1>
+  <p class="text-sm sm:text-base text-slate-700">Some young look like their parents (<strong>Chicken</strong>, <strong>Human</strong>); others go through <strong>metamorphosis</strong> (<strong>Butterfly</strong>, <strong>Frog</strong>, <strong>Beetle</strong>).</p>
+  <div class="bubble p-3 bg-lime-50 text-sm">😂 <strong>Vera’s Mystery:</strong> “Those green creatures are my baby butterflies (caterpillars)!”</div>
+ </div>
+
+ <div class="card bg-white p-5 space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+   <div><h2 class="text-xl sm:text-2xl font-bold">Life Cycle Photo Stages</h2><p class="text-xs sm:text-sm text-slate-600">Pick an animal, then click a stage or press Auto Cycle.</p></div>
+   <button id="playBtn" type="button" class="btn px-3 py-2 rounded-xl bg-emerald-300 font-semibold text-sm">▶ Auto Cycle</button>
+  </div>
+  <div id="animalBtns" class="flex flex-wrap gap-2"></div>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+   <div class="lg:col-span-7 space-y-3"><div id="ch8Stage"></div><div id="stageBtns" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div></div>
+   <div id="stageCard" class="lg:col-span-5 bg-pink-50 border-2 border-slate-900 rounded-2xl p-4 space-y-3"></div>
+  </div>
+ </div>
+
+ <div class="card bg-white p-5 space-y-3">
+  <h2 class="text-xl sm:text-2xl font-bold">Size vs. Life Expectancy (Pages 118–119)</h2>
+  <p class="text-sm text-slate-600">Generally <strong>larger</strong> animals live longer — except the <strong>Tortoise</strong> (100+ years)!</p>
+  <div id="tower" class="space-y-2"></div>
+ </div>
+
+ <div class="card bg-amber-50 p-5">
+  <h2 class="text-xl sm:text-2xl font-bold mb-2">🧠 Concept Map Cheat Sheet</h2>
+  <ul class="list-disc pl-5 text-sm space-y-1">
+   <li><strong>Young looks like adult:</strong> Chicken (Egg → Chick → Adult), Human (Baby → Adult).</li>
+   <li><strong>Metamorphosis:</strong> Butterfly (Egg → Larva → Pupa → Adult), Frog (Egg → Tadpole → Froglet → Frog), Beetle (Egg → Larva → Pupa → Adult).</li>
+  </ul>
+ </div>
+</section>
+
+<!-- GRAPHS -->
+<section id="tab-graphs" class="panel hidden">
+ <div class="card bg-white p-5 space-y-4">
+  <h1 class="text-2xl sm:text-4xl font-bold">Fairy Tales Read by Primary 3 Pupils (July)</h1>
+  <p class="text-sm text-slate-700">Key rule: <strong>1 block = 2 pupils</strong>.</p>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+   <div id="bars" class="lg:col-span-7 space-y-3"></div>
+   <div class="lg:col-span-5 bg-sky-50 border-2 border-slate-900 rounded-2xl p-5 text-sm space-y-2">
+    <h2 class="fd text-xl font-bold">Graph Detective Answers</h2>
+    <p><strong>Most:</strong> Cinderella (12 pupils)</p><p><strong>Fewest:</strong> Snow White (4 pupils)</p>
+    <p><strong>Total:</strong> 20 blocks × 2 = <strong>40 pupils</strong></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- QUIZ -->
+<section id="tab-quiz" class="panel hidden">
+ <div class="card bg-white p-5 space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+   <div><h1 class="text-2xl sm:text-3xl font-bold">🎯 Picture Quiz Arena</h1><p class="text-xs text-slate-600">Restart shuffles questions &amp; choices!</p></div>
+   <div class="flex flex-wrap gap-2 items-center">
+    <button id="timerBtn" type="button" class="btn px-3 py-2 rounded-xl bg-amber-200 font-semibold text-sm">⏱ Timer: ON</button>
+    <span id="timerTxt" class="px-3 py-2 rounded-xl bg-slate-900 text-white font-mono text-sm font-bold">25s</span>
+    <span id="scoreTxt" class="px-3 py-2 rounded-xl bg-emerald-200 border-2 border-slate-900 font-bold text-sm">Score: 0</span>
+   </div>
+  </div>
+  <div class="w-full bg-slate-200 border-2 border-slate-900 rounded-full h-4 overflow-hidden"><div id="prog" class="bg-sky-400 h-full transition-all" style="width:0%"></div></div>
+  <div id="quizCard" class="bg-amber-50 border-2 border-slate-900 rounded-2xl p-4 sm:p-6"></div>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+   <span id="qCount" class="text-sm font-bold"></span>
+   <div class="flex gap-2">
+    <button id="nextBtn" type="button" class="hidden btn px-5 py-2.5 rounded-xl bg-sky-300 fd font-bold">Next →</button>
+    <button id="restartBtn" type="button" class="btn px-5 py-2.5 rounded-xl bg-pink-300 fd font-bold">🔀 Shuffle &amp; Restart</button>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="mt-12 border-t-4 border-slate-900 bg-white">
+ <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
+  <div class="fd font-bold text-base">IMPROVE CLASS • Grade 3 Interactive Module</div>
+  <div class="text-slate-700 font-medium">Made by Sujato Andika Nanda</div>
+ </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+/* ---------- Photo helpers: Wikimedia Commons Special:FilePath (stable, no hash folders) ---------- */
+const C = n => n ? 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURI(n) + '?width=800' : '';
+function fbUri(label, emoji, bg){
+  const s = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300"><rect width="480" height="300" fill="${bg||'#fef3c7'}"/><rect x="14" y="14" width="452" height="272" rx="18" fill="none" stroke="#0f172a" stroke-width="6"/><text x="240" y="138" text-anchor="middle" font-size="84">${emoji}</text><text x="240" y="220" text-anchor="middle" font-family="Arial" font-size="26" font-weight="700" fill="#0f172a">${label}</text></svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(s);
+}
+window.fb = function(img){ img.onerror = null; img.src = img.dataset.fb; };
+function photo(file, label, emoji, bg, h, extra){
+  const f = fbUri(label, emoji, bg);
+  const src = file ? C(file) : f;
+  return `<div class="photo" style="height:${h}"><img src="${src}" data-fb="${f}" alt="${label}" loading="lazy" referrerpolicy="no-referrer" onerror="fb(this)">${extra||''}</div>`;
+}
+const $ = id => document.getElementById(id);
+
+/* ---------- SFX ---------- */
+let sfx = true;
+function tone(f, d=0.12){ if(!sfx) return; try{ const A=window.AudioContext||window.webkitAudioContext, c=new A(), o=c.createOscillator(), g=c.createGain(); o.frequency.value=f; g.gain.value=.08; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+d);}catch(_){} }
+$('sfx').onclick = e => { sfx=!sfx; e.currentTarget.textContent = sfx?'🔊 SFX: ON':'🔇 SFX: OFF'; };
+
+/* ---------- Tabs ---------- */
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('tab-on')); b.classList.add('tab-on');
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + b.dataset.tab));
+  tone(520, .08);
+});
+
+/* ---------- DATA ---------- */
+const GROUPS = [
+ {name:'Mammals',e:'🐘',ex:'African Elephant & Blue Whale',img:'African_Bush_Elephant.jpg',bb:true,habitat:'Land & Water (Blue Whale, Dolphin)',br:'Lungs (nose or blowhole)',cov:'Hair or fur',blood:'Warm-blooded',rep:'Mostly live young; few lay eggs (Platypus, Echidna)',fact:'Bats are the only mammals that can fly, and all mammals feed babies milk!'},
+ {name:'Birds',e:'🦅',ex:'Eagle, Sparrow & Penguin',img:'About_to_launch_(26075320352).jpg',bb:true,habitat:'Mostly land (Penguins swim)',br:'Lungs',cov:'Feathers & beak',blood:'Warm-blooded',rep:'Lay eggs',fact:'Ostriches and penguins have wings but cannot fly!'},
+ {name:'Fish',e:'🐟',ex:'Clownfish, Guppy & Shark',img:'Amphiprion_ocellaris_(Clown_anemonefish).jpg',bb:true,habitat:'Water',br:'Gills',cov:'Scales & fins',blood:'Cold-blooded',rep:'Mostly eggs; some live young (Sharks, Guppies)',fact:'Fish take oxygen from water passing over their gills.'},
+ {name:'Reptiles',e:'🐊',ex:'Green Iguana, Tortoise & Crocodile',img:'Green_iguana_in_Costa_Rica.jpg',bb:true,habitat:'Land & Water (Sea Turtles, Crocodiles)',br:'Lungs',cov:'Dry scales',blood:'Cold-blooded',rep:'Mostly shelled eggs; some live young (Boa)',fact:'Reptiles bask in the Sun to warm up and hide in shade to cool down!'},
+ {name:'Amphibians',e:'🐸',ex:'Common Frog & Salamander',img:'European_Common_Frog_Rana_temporaria.jpg',bb:true,habitat:'Land & Water',br:'Gills (tadpole), lungs & moist skin (adult)',cov:'Moist skin',blood:'Cold-blooded',rep:'Mostly shell-less eggs in water',fact:'Tadpoles breathe with gills before growing lungs and legs!'},
+ {name:'Insects',e:'🦋',ex:'Monarch Butterfly, Ladybird & Beetle',img:'Monarch_Butterfly_Danaus_plexippus_Feeding_on_a_Flower_2552px.jpg',bb:false,habitat:'Mostly land',br:'Tiny breathing holes',cov:'Hard outer covering (6 legs)',blood:'Cold-blooded',rep:'Mostly eggs; few live young (Aphids)',fact:'Insects have NO backbone — head, thorax and abdomen.'}
+];
+const MAMMALS = [
+ ['Blue Whale','Ocean Giant','Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg','🐋','#e0f2fe','Largest animal on Earth; breathes air through a blowhole.'],
+ ['African Elephant','Land Giant','African_Bush_Elephant.jpg','🐘','#fef3c7','Largest land mammal; lives up to ~70 years.'],
+ ['Fruit Bat','Flying Mammal','Pteropus_poliocephalus_-_Melbourne_Zoo.jpg','🦇','#ede9fe','Only mammal that truly flies; feeds young milk.'],
+ ['Sugar Glider','Gliding Mammal','Petaurus_breviceps_-_Australia.jpg','🐿️','#dcfce7','Glides between trees with fur — NOT a bird!'],
+ ['Platypus','Egg-Laying Mammal','Platypus.jpg','🦆','#ffedd5','Rare mammal that lays eggs yet produces milk.'],
+ ['Echidna','Egg-Laying Mammal','Tachyglossus_aculeatus_01.jpg','🦔','#fce7f3','Spiny mammal that lays eggs and has a backbone.'],
+ ['Bottlenose Dolphin','Ocean Mammal','Tursiops_truncatus_01.jpg','🐬','#cffafe','Warm-blooded ocean mammal with a blowhole.'],
+ ['Goat','Milk & Live Birth','Hausziege_04.jpg','🐐','#fef9c3','Gives birth to live young and nurses them with milk.']
+];
+const LIFE = {
+ chicken:{label:'🐔 Chicken',type:'Direct Growth (looks like adult)',em:'🐔',stages:[
+  ['Egg','Hard shell protects the developing chick.','Chicken_egg_2009-06-04.jpg','🥚'],
+  ['Hatching','Chick breaks out of the shell.','Chicks_hatching_USDA95c1973.jpg','🐣'],
+  ['Chick','Soft yellow feathers, looks like an adult.','Chick.jpg','🐥'],
+  ['Adult Hen','Lays new eggs to repeat the cycle.','Hen_0001.jpg','🐔']]},
+ human:{label:'🧒 Human',type:'Direct Growth (born live)',em:'🧒',stages:[
+  ['Baby','Born alive with human features.','Baby.jpg','👶'],
+  ['Child','Grows taller and learns fast.','Child_playing.jpg','🧒'],
+  ['Young Adult','Strong and independent.','Young_adult.jpg','🧑'],
+  ['Adult','Can care for offspring.','Mother_and_child_smiling.jpg','🧑‍🍼']]},
+ butterfly:{label:'🦋 Butterfly',type:'Metamorphosis (big makeover!)',em:'🦋',stages:[
+  ['Egg','Laid on a plant leaf.','Monarch_Butterfly_Egg.jpg','🥚'],
+  ['Larva (Caterpillar)','Eats leaves & sheds skin (Vera’s green friend!).','CSIRO_ScienceImage_2521_Caterpillar_of_WandererMonarch_butterfly.jpg','🐛'],
+  ['Pupa (Chrysalis)','Stops eating and transforms inside.','Monarch_Butterfly_Chrysalis.JPG','🟢'],
+  ['Adult Butterfly','Emerges with colourful wings!','Monarch_butterfly_after_emerging_from_chrysalis_(27850956870).jpg','🦋']]},
+ frog:{label:'🐸 Frog',type:'Metamorphosis (water to land)',em:'🐸',stages:[
+  ['Jelly Eggs','Cluster of eggs (frogspawn) in water.','Frogspawn_closeup.jpg','🫧'],
+  ['Tadpole','Swims with a tail, breathes with gills.','RanaTemporariaLarva2.jpg','🐟'],
+  ['Froglet','Grows legs, tail shrinks, lungs develop.','Rana_Temporaria_-_Larva_Final_Stage.jpg','🐸'],
+  ['Adult Frog','Lives on land & water.','European_Common_Frog_Rana_temporaria.jpg','🐸']]},
+ beetle:{label:'🪲 Beetle',type:'Metamorphosis (like butterfly)',em:'🪲',stages:[
+  ['Egg','Tiny eggs in soil or leaves.','Beetle_egg.jpg','🥚'],
+  ['Grub (Larva)','Curved body, eats & grows.','Beetle_grub.jpg','🐛'],
+  ['Pupa','Resting stage before adulthood.','Beetle_pupa.jpg','🟤'],
+  ['Adult Beetle','Hard wing covers & 6 legs.','Rhinoceros_beetle.jpg','🪲']]}
+};
+const TOWER = [['Mosquito',1,'~weeks to 1 yr','bg-slate-400'],['Butterfly',1,'~weeks to 1 yr','bg-pink-400'],['Mouse',2,'Up to 2 yrs','bg-stone-400'],['Horse',28,'25–30 yrs','bg-amber-700'],['Elephant',70,'Up to 70 yrs','bg-slate-500'],['Tortoise',120,'100+ yrs (Exception!)','bg-green-600']];
+const GRAPH = [['Aladdin',5,'bg-amber-400'],['Jack and the Beanstalk',4,'bg-emerald-400'],['Tom Thumb',3,'bg-sky-400'],['Snow White',2,'bg-pink-400'],['Cinderella',6,'bg-purple-400']];
+const QUIZ = [
+ {p:'Which animal does NOT belong with the chicken and eagle?',img:'Canis_lupus_laying.jpg',l:'Gray Wolf (Mammal)',e:'🐺',bg:'#fef3c7',o:['Wolf (Mammal)','Chicken (Bird)','Eagle (Bird)','Both Chicken & Eagle'],a:'Wolf (Mammal)',x:'Chicken and eagle are birds with feathers and beaks; wolves are mammals with fur!'},
+ {p:'Which group has NO backbone and a hard outer covering?',img:'Coccinella_septempunctata_(aka).jpg',l:'Ladybird Beetle (Insect)',e:'🐞',bg:'#fce7f3',o:['Insects','Mammals','Reptiles','Fish'],a:'Insects',x:'Insects have a hard outer covering, 6 legs, and NO backbone.'},
+ {p:'What were Vera’s “green creatures” eating the leaves?',img:'CSIRO_ScienceImage_2521_Caterpillar_of_WandererMonarch_butterfly.jpg',l:'Caterpillar (Butterfly Larva)',e:'🐛',bg:'#dcfce7',o:['Caterpillars (Butterfly larvae)','Earthworms','Baby frogs','Snakes'],a:'Caterpillars (Butterfly larvae)',x:'They are baby butterflies going through metamorphosis!'},
+ {p:'Put the butterfly life cycle in the right order:',img:'Monarch_Butterfly_Danaus_plexippus_Feeding_on_a_Flower_2552px.jpg',l:'Monarch Butterfly',e:'🦋',bg:'#fef9c3',o:['Egg → Larva → Pupa → Adult','Larva → Egg → Adult → Pupa','Egg → Adult → Larva → Pupa','Pupa → Egg → Larva → Adult'],a:'Egg → Larva → Pupa → Adult',x:'Egg, Caterpillar (Larva), Chrysalis (Pupa), Adult.'},
+ {p:'How many pupils read Cinderella if 1 block = 2 pupils?',img:null,l:'6 Blocks × 2 = 12 Pupils',e:'📚',bg:'#ede9fe',o:['12 pupils','6 pupils','10 pupils','8 pupils'],a:'12 pupils',x:'6 blocks × 2 pupils = 12 pupils!'},
+ {p:'Which animal breaks the “bigger = longer life” rule with 100+ years?',img:'Aldabra_giant_tortoise_in_Seychelles.jpg',l:'Giant Tortoise (100+ yrs)',e:'🐢',bg:'#e0f2fe',o:['Tortoise','Mouse','Mosquito','Butterfly'],a:'Tortoise',x:'Tortoises can live over 100 years — longer than elephants!'},
+ {p:'Which mammal can fly using wings made of skin?',img:'Pteropus_poliocephalus_-_Melbourne_Zoo.jpg',l:'Fruit Bat (Flying Mammal)',e:'🦇',bg:'#f3e8ff',o:['Bat','Ostrich','Eagle','Sugar Glider'],a:'Bat',x:'Bats are the only mammals that truly fly; Sugar Gliders glide.'},
+ {p:'Which real mammal lays eggs instead of giving live birth?',img:'Platypus.jpg',l:'Platypus (Egg-Laying Mammal)',e:'🦆',bg:'#ffedd5',o:['Platypus','Blue Whale','African Elephant','Dolphin'],a:'Platypus',x:'Platypuses and echidnas lay eggs and still feed milk.'}
+];
+
+/* ---------- CH7: photo explorer ---------- */
+let gi = 0, bone = true;
+function renderCh7(){
+  $('groupBtns').innerHTML = '';
+  GROUPS.forEach((g,i) => {
+    const b = document.createElement('button'); b.type='button';
+    b.className = 'btn px-3 py-2 rounded-xl fd font-semibold text-sm ' + (i===gi?'bg-amber-300':'bg-white');
+    b.textContent = g.e + ' ' + g.name;
+    b.onclick = () => { gi=i; renderCh7(); tone(440+i*55,.09); };
+    $('groupBtns').appendChild(b);
+  });
+  const g = GROUPS[gi];
+  const overlay = (bone && g.bb ? '<div class="bones">🦴🦴🦴🦴🦴</div>' : '') + `<div class="tag">${g.e} ${g.name}${g.bb ? (bone ? ' • Backbone PRESENT' : '') : ' • No backbone ❌'}</div>`;
+  $('ch7Stage').innerHTML = photo(g.img, g.ex, g.e, '#fef3c7', '', overlay).replace('class="photo"','class="photo stage"');
+  $('groupInfo').innerHTML = `
+   <div class="flex items-center justify-between"><h3 class="text-2xl font-bold">${g.e} ${g.name}</h3>
+    <span class="px-2.5 py-1 rounded-full text-xs font-bold border border-slate-900 ${g.bb?'bg-emerald-200':'bg-rose-200'}">${g.bb?'Has Backbone':'No Backbone'}</span></div>
+   <p class="text-xs font-semibold text-slate-600">${g.ex}</p>
+   <ul class="text-sm space-y-1.5"><li><strong>Habitat:</strong> ${g.habitat}</li><li><strong>Breathing:</strong> ${g.br}</li><li><strong>Covering:</strong> ${g.cov}</li><li><strong>Blood:</strong> ${g.blood}</li><li><strong>Reproduction:</strong> ${g.rep}</li></ul>
+   <div class="bubble p-3 text-sm font-medium">💡 ${g.fact}</div>`;
+}
+$('boneBtn').onclick = e => { bone=!bone; e.currentTarget.textContent = bone?'🦴 Backbone: ON':'🦴 Backbone: OFF'; renderCh7(); };
+$('tbl').innerHTML = GROUPS.map(r => `<tr class="hover:bg-amber-50/70"><td class="p-3 font-bold whitespace-nowrap">${r.e} ${r.name}<div class="text-xs font-normal text-slate-600">${r.ex}</div></td><td class="p-3">${r.habitat}</td><td class="p-3">${r.br}</td><td class="p-3">${r.cov}</td><td class="p-3">${r.blood}</td><td class="p-3">${r.rep}</td></tr>`).join('');
+$('mammals').innerHTML = MAMMALS.map(m => `<div class="bg-white border-2 border-slate-900 rounded-2xl p-3 space-y-2">${photo(m[2],m[0],m[3],m[4],'124px')}<div class="flex items-center justify-between gap-1"><h3 class="font-bold text-sm">${m[0]}</h3><span class="px-2 py-0.5 rounded-full bg-amber-200 border border-slate-900 text-[10px] font-bold">${m[1]}</span></div><p class="text-xs text-slate-700">${m[5]}</p></div>`).join('');
+
+const EXAMPLES = {
+ Mammals:[['Lion','Lion_waiting_in_Namibia.jpg','🦁'],['Tiger','Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg','🐅'],['Cow','Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg','🐄'],['Dog','Golden_Retriever_Dukedestiny01.jpg','🐕'],['Cat','Cat_August_2010-4.jpg','🐈'],['Giraffe','Giraffe_Mikumi_National_Park.jpg','🦒']],
+ Birds:[['Bald Eagle','Bald_Eagle_Portrait.jpg','🦅'],['Chicken (Hen)','Hen_0001.jpg','🐔'],['Penguin','Emperor_Penguin_Manchot_empereur.jpg','🐧'],['Flamingo','Flamingos_Laguna_Colorada.jpg','🦩'],['Parrot (Macaw)','Ara_ararauna_Luc_Viatour.jpg','🦜'],['House Sparrow','House_Sparrow_mar08.jpg','🐦']],
+ Fish:[['Clownfish','Amphiprion_ocellaris_(Clown_anemonefish).jpg','🐠'],['Great White Shark','Whiteshark-TF.jpg','🦈'],['Goldfish','Goldfish3.jpg','🐟'],['Guppy','Poecilia_reticulata.jpg','🐟'],['Seahorse','Hippocampus_kuda.jpg','🐟']],
+ Reptiles:[['Green Iguana','Green_iguana_in_Costa_Rica.jpg','🦎'],['Giant Tortoise','Aldabra_giant_tortoise_in_Seychelles.jpg','🐢'],['Nile Crocodile','Nile_crocodile_head.jpg','🐊'],['Sea Turtle','Green_Sea_Turtle_grazing_seagrass.jpg','🐢'],['Chameleon','Chamaeleo_calyptratus.jpg','🦎'],['Boa Constrictor','Boa_constrictor_imperator.jpg','🐍']],
+ Amphibians:[['Common Frog','European_Common_Frog_Rana_temporaria.jpg','🐸'],['Red-eyed Tree Frog','Red-eyed_tree_frog_(Agalychnis_callidryas).JPG','🐸'],['Fire Salamander','Salamandra_salamandra_terrestris.jpg','🦎'],['Axolotl','AxolotlBE.jpg','🦎'],['Poison Dart Frog','Dendrobates_tinctorius_azureus.jpg','🐸']],
+ Insects:[['Monarch Butterfly','Monarch_Butterfly_Danaus_plexippus_Feeding_on_a_Flower_2552px.jpg','🦋'],['Ladybird','Coccinella_septempunctata_(aka).jpg','🐞'],['Honey Bee','Honeybee-27527-2.jpg','🐝'],['Rhinoceros Beetle','Rhinoceros_beetle.jpg','🪲'],['Ant','Meat_eater_ant_feeding_on_honey2.jpg','🐜']]
+};
+$('examples').innerHTML = GROUPS.map(g => `<div class="border-2 border-slate-900 rounded-2xl p-3 bg-slate-50 space-y-2">
+  <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="fd font-bold text-lg">${g.e} ${g.name}</h3><span class="text-xs font-semibold text-slate-600">${g.cov} • ${g.blood} • ${g.bb?'Backbone':'No backbone'}</span></div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">${EXAMPLES[g.name].map(a => `<div class="space-y-1">${photo(a[1],a[0],a[2],'#fef3c7','110px')}<p class="text-xs font-bold text-center">${a[0]}</p></div>`).join('')}</div></div>`).join('');
+renderCh7();
+
+/* ---------- CH8: photo life-cycle stages ---------- */
+let la = 'butterfly', ls = 0, timer = null;
+function renderCh8(){
+  const d = LIFE[la], st = d.stages[ls];
+  $('animalBtns').innerHTML = '';
+  Object.entries(LIFE).forEach(([k,v]) => {
+    const b = document.createElement('button'); b.type='button';
+    b.className = 'btn px-3 py-2 rounded-xl fd font-semibold text-sm ' + (k===la?'bg-pink-300':'bg-white');
+    b.textContent = v.label; b.onclick = () => { la=k; ls=0; renderCh8(); tone(600,.08); };
+    $('animalBtns').appendChild(b);
+  });
+  $('stageBtns').innerHTML = '';
+  d.stages.forEach((s,i) => {
+    const b = document.createElement('button'); b.type='button';
+    b.className = 'btn px-2 py-2 rounded-xl text-xs font-bold ' + (i===ls?'bg-amber-300':'bg-white');
+    b.textContent = (i+1) + '. ' + s[0]; b.onclick = () => { ls=i; renderCh8(); tone(480+i*60,.08); };
+    $('stageBtns').appendChild(b);
+  });
+  $('ch8Stage').innerHTML = photo(st[2], st[0], st[3], '#fce7f3', '', `<div class="tag">Stage ${ls+1}: ${st[0]}</div>`).replace('class="photo"','class="photo stage"');
+  $('stageCard').innerHTML = `<span class="px-2.5 py-1 rounded-full bg-white border border-slate-900 text-xs font-bold">${d.type}</span>
+   <h3 class="text-2xl font-bold">Stage ${ls+1}: ${st[0]}</h3><p class="text-sm leading-relaxed">${st[1]}</p>
+   <div class="bubble p-3 text-sm">🔄 Remember: life cycles repeat so animals don’t become extinct!</div>`;
+}
+$('playBtn').onclick = e => {
+  if (timer) { clearInterval(timer); timer = null; e.currentTarget.textContent = '▶ Auto Cycle'; return; }
+  e.currentTarget.textContent = '⏸ Stop Cycle';
+  timer = setInterval(() => { ls = (ls+1) % LIFE[la].stages.length; renderCh8(); }, 1600);
+};
+renderCh8();
+$('tower').innerHTML = TOWER.map(t => `<div class="flex items-center gap-2 text-xs sm:text-sm"><span class="w-20 font-bold">${t[0]}</span><div class="flex-1 bg-slate-100 border-2 border-slate-900 rounded-lg overflow-hidden"><div class="${t[3]} h-6" style="width:${Math.max(3, t[1]/120*100)}%"></div></div><span class="w-40 text-slate-700">${t[2]}</span></div>`).join('');
+
+/* ---------- Graphs ---------- */
+$('bars').innerHTML = GRAPH.map(g => `<div class="p-3 rounded-2xl bg-slate-50 border-2 border-slate-900 space-y-2"><div class="flex justify-between text-sm font-bold"><span>${g[0]}</span><span>${g[1]} blocks = ${g[1]*2} pupils</span></div><div class="flex flex-wrap gap-1.5">${'<span class="inline-block w-8 h-8 rounded-lg border-2 border-slate-900 '+g[2]+'"></span>'.repeat(g[1])}</div></div>`).join('');
+
+/* ---------- Quiz ---------- */
+let order = [], qi = 0, score = 0, locked = false, timerOn = true, tl = 25, qt = null;
+const shuf = a => { const c=a.slice(); for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [c[i],c[j]]=[c[j],c[i]];} return c; };
+function restart(){ order = shuf(QUIZ).map(q => ({...q, so: shuf(q.o)})); qi=0; score=0; showQ(); }
+function startTimer(){
+  clearInterval(qt); tl = 25; $('timerTxt').textContent = timerOn ? tl+'s' : 'OFF';
+  if(!timerOn) return;
+  qt = setInterval(() => { tl--; $('timerTxt').textContent = Math.max(0,tl)+'s'; if(tl<=0){ clearInterval(qt); lock(null);} }, 1000);
+}
+function lock(ch){
+  if(locked) return; locked = true; clearInterval(qt);
+  const q = order[qi];
+  document.querySelectorAll('.opt').forEach(b => { b.disabled = true; if(b.dataset.o===q.a) b.classList.add('bg-emerald-300'); else if(b.dataset.o===ch) b.classList.add('bg-rose-300'); });
+  const f = $('fbk'); f.classList.remove('hidden');
+  if(ch===q.a){ score++; tone(760,.14); f.className='p-3 rounded-xl bg-emerald-100 border-2 border-slate-900 text-sm font-semibold'; f.textContent='⭐ Awesome! '+q.x; }
+  else { tone(240,.18); f.className='p-3 rounded-xl bg-rose-100 border-2 border-slate-900 text-sm font-semibold'; f.textContent='💡 Nice try! '+q.x; }
+  $('scoreTxt').textContent = `Score: ${score}/${order.length}`;
+  $('nextBtn').classList.remove('hidden');
+}
+function showQ(){
+  locked = false; $('nextBtn').classList.add('hidden'); $('scoreTxt').textContent = `Score: ${score}/${order.length}`;
+  if(qi >= order.length){
+    clearInterval(qt); $('prog').style.width='100%'; $('qCount').textContent='Completed!';
+    $('quizCard').innerHTML = `<div class="text-center space-y-3 py-4"><div class="text-5xl">🏆</div><h2 class="fd text-3xl font-bold">Final Score: ${score} / ${order.length}</h2><p class="text-sm">Click <strong>Shuffle &amp; Restart</strong> to play again!</p></div>`; return;
+  }
+  const q = order[qi];
+  $('prog').style.width = (qi/order.length*100)+'%'; $('qCount').textContent = `Question ${qi+1} of ${order.length}`;
+  $('quizCard').innerHTML = `<div class="space-y-4"><div class="max-w-md mx-auto space-y-1">${photo(q.img,q.l,q.e,q.bg,'200px')}<p class="text-center text-xs font-bold text-slate-700">${q.l}</p></div>
+   <h2 class="fd text-xl sm:text-2xl font-bold">${q.p}</h2>
+   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${q.so.map(o => `<button type="button" data-o="${o.replace(/"/g,'&quot;')}" class="opt btn p-3.5 rounded-xl bg-white text-left font-semibold text-sm">${o}</button>`).join('')}</div>
+   <div id="fbk" class="hidden"></div></div>`;
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => lock(b.dataset.o));
+  startTimer();
+}
+$('nextBtn').onclick = () => { qi++; showQ(); };
+$('restartBtn').onclick = restart;
+$('timerBtn').onclick = e => { timerOn=!timerOn; e.currentTarget.textContent = timerOn?'⏱ Timer: ON':'⏱ Timer: OFF'; startTimer(); };
+restart();
+})();
+</script>
+</body>
+</html>
